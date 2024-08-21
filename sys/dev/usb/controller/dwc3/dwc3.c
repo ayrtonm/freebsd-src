@@ -502,6 +502,10 @@ snps_dwc3_common_attach(device_t dev, bool is_fdt)
 			}
 		}
 	}
+
+	if (ofw_bus_is_compatible(dev, "apple,dwc3") == 1) {
+		// set up callback to reset controller on new connections
+	}
 	snps_dwc3_configure_phy(sc, node);
 skip_phys:
 #endif
